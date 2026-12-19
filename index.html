@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>もしもビスをツライチで止められたら 3D</title>
-<style>body{margin:0;background:#1a120b;color:#fff;font-family:sans-serif;overflow:hidden}#ui{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px;pointer-events:none}h1{font-size:22px;text-align:center;margin:0;text-shadow:0 2px 8px #000}#panel{background:rgba(0,0,0,.65);border-radius:16px;padding:16px 20px;text-align:center;min-width:280px}#msg{font-size:20px;font-weight:bold}#gauge{height:14px;background:linear-gradient(90deg,#e33,#fd3 40%,#3d5 50%,#fd3 60%,#e33);border-radius:7px;margin:12px 0;position:relative}#needle{position:absolute;top:-4px;width:4px;height:22px;background:#fff;left:50%}button{pointer-events:auto;background:#2e7d32;color:#fff;border:0;border-radius:999px;padding:16px 40px;font-size:20px;font-weight:bold}</style></head>
+<style>body{margin:0;background:#1a120b;color:#fff;font-family:sans-serif;overflow:hidden}#ui{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding:24px;pointer-events:none}h1{font-size:22px;text-align:center;margin:0;text-shadow:0 2px 8px #000}#panel{background:rgba(0,0,0,.65);border-radius:16px;padding:16px 20px;text-align:center;min-width:280px}#msg{font-size:20px;font-weight:bold}#gauge{height:14px;background:linear-gradient(90deg,#e33,#fd3 40%,#3d5 50%,#fd3 60%,#e33);border-radius:7px;margin:12px 0;position:relative}#needle{position:absolute;top:-4px;width:4px;height:22px;background:#fff;left:50%}button{pointer-events:auto;background:#2e7d32;color:#fff;border:0;border-radius:999px;padding:16px 40px;font-size:20px;font-weight:bold}</style></head>
 <body><div id="ui"><h1>もしもビスをツライチで止められたら</h1><div id="panel"><div id="info">ビス 1/8　BEST: -- ms</div><div id="gauge"><div id="needle"></div></div><div id="msg">準備完了</div></div><button id="btn">タップで打ち込み開始</button></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -12,7 +12,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x1a120b);
-const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);camera.position.set(2.6,1.8,8.5);camera.lookAt(0,.4,0);
+const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);camera.position.set(1.8,1.2,5.2);camera.lookAt(0,.4,0);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.domElement.style.position='fixed';renderer.domElement.style.inset='0';document.body.appendChild(renderer.domElement);
 scene.add(new THREE.AmbientLight(0xffffff,.7));
 const light=new THREE.DirectionalLight(0xffffff,1.4);light.position.set(3,6,4);light.castShadow=true;scene.add(light);
@@ -23,7 +23,7 @@ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.16,.05,1.6,24),new THREE.
 const head=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.22,32),new THREE.MeshStandardMaterial({color:0xc8ced8,metalness:.9,roughness:.2}));head.rotation.x=Math.PI/2;head.position.z=.85;screw.add(head);
 const cross1=new THREE.Mesh(new THREE.BoxGeometry(.55,.1,.05),new THREE.MeshStandardMaterial({color:0x555c66}));cross1.position.z=.98;screw.add(cross1);
 const cross2=new THREE.Mesh(new THREE.BoxGeometry(.1,.55,.05),new THREE.MeshStandardMaterial({color:0x555c66}));cross2.position.z=.98;screw.add(cross2);
-screw.position.set(0,.2,2.2);screw.traverse(o=>o.castShadow=true);scene.add(screw);
+screw.position.set(0,.2,2.2);screw.scale.set(1.7,1.7,1.7);screw.traverse(o=>o.castShadow=true);scene.add(screw);
 const driver=new THREE.Group();
 const body=new THREE.Mesh(new THREE.CylinderGeometry(.45,.5,1.8,24),new THREE.MeshStandardMaterial({color:0x14532d,roughness:.5}));body.rotation.x=Math.PI/2;driver.add(body);
 const bit=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.8,12),new THREE.MeshStandardMaterial({color:0x999,metalness:.9}));bit.rotation.x=Math.PI/2;bit.position.z=-1.2;driver.add(bit);
